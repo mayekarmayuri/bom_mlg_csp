@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>बँक ऑफ महाराष्ट्र - CSP केंद्र मालगुंड</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Noto+Sans+Marathi:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bom-blue: #004a99;
+            --bom-gold: #ffcc00;
+            --dark-blue: #002d5a;
+            --accent-blue: #eef6ff;
+        }
+        body {
+            font-family: 'Noto Sans Marathi', 'Poppins', sans-serif;
+            background-color: #f0f4f8;
+            background-image: radial-gradient(#cbd5e1 0.5px, transparent 0.5px);
+            background-size: 20px 20px;
+            color: #1a202c;
+            line-height: 1.4;
+            font-size: 18px; /* Base font size increased */
+        }
+        
+        /* BACKGROUND GRAPHICS */
+        .hero-bg-pattern {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            overflow: hidden;
+            opacity: 0.1;
+            pointer-events: none;
+        }
+        .hero-bg-pattern svg {
+            position: absolute;
+            width: 150%;
+            height: 150%;
+            top: -25%;
+            left: -25%;
+        }
+
+        .content-watermark {
+            position: absolute;
+            bottom: 10%;
+            right: -5%;
+            font-size: 20rem;
+            color: rgba(0, 74, 153, 0.03);
+            pointer-events: none;
+            z-index: 0;
+            transform: rotate(-15deg);
+        }
+
+        .side-decoration {
+            position: absolute;
+            left: 0;
+            top: 20%;
+            bottom: 20%;
+            width: 4px;
+            background: linear-gradient(to bottom, transparent, var(--bom-gold), transparent);
+            opacity: 0.5;
+        }
+
+        .hero-gradient {
+            background: linear-gradient(135deg, var(--bom-blue) 0%, var(--dark-blue) 100%);
+            border-bottom: 4px solid var(--bom-gold);
+            position: relative;
+            overflow: hidden;
+        }
+        .poster-container {
+            background: white;
+            box-shadow: 0 15px 20px -5px rgba(0, 0, 0, 0.1);
+            border-radius: 0 0 20px 20px;
+            overflow: hidden;
+            position: relative;
+        }
+        .service-card {
+            background: white;
+            border-radius: 12px;
+            padding: 0.50rem;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+            transition: all 0.2s ease;
+            position: relative;
+            z-index: 1;
+        }
+        .service-card:hover {
+            border-color: var(--bom-blue);
+            background: var(--accent-blue);
+            transform: translateY(-2px);
+        }
+        .icon-box {
+            background: linear-gradient(135deg, #fff9db 0%, #fff3bf 100%);
+            color: #856404;
+            min-width: 42px;
+            height: 42px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            font-size: 1.3rem;
+        }
+        .special-tag {
+            background: #fffbeb;
+            border: 2px dashed #f59e0b;
+            color: #92400e;
+            padding: 10px 17px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 14px;
+            font-weight: 800;
+            font-size: 1.05rem;
+            position: relative;
+            z-index: 1;
+        }
+        .contact-pill {
+            background: #f8fafc;
+            border-radius: 10px;
+            padding: 8px 14px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border: 1px solid #e2e8f0;
+            z-index: 1;
+        }
+        .section-title {
+            position: relative;
+            padding-bottom: 6px;
+            font-size: 1.4rem;
+            z-index: 1;
+        }
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 45px;
+            height: 4px;
+            background: var(--bom-gold);
+            border-radius: 2px;
+        }
+        
+        .lang-switcher {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            display: flex;
+            gap: 8px;
+            background: white;
+            padding: 6px;
+            border-radius: 10px;
+            box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+            border: 2px solid var(--bom-blue);
+        }
+        .lang-btn {
+            padding: 2px 6px;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 900;
+            cursor: pointer;
+            transition: 0.3s;
+            text-transform: uppercase;
+        }
+        .lang-btn.active {
+            background: var(--bom-blue);
+            color: white;
+            box-shadow: 0 2px 5px rgba(0, 74, 153, 0.3);
+        }
+        .lang-btn:not(.active) {
+            color: var(--bom-blue);
+        }
+
+        [data-lang="en"] { display: none; }
+
+        @media print {
+            body { background: white; padding: 0; }
+            .poster-container { box-shadow: none; border: 1px solid #eee; }
+            .hero-gradient { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            .no-print { display: none !important; }
+            .hero-bg-pattern, .content-watermark { display: none; }
+        }
+    </style>
+</head>
+<body class="antialiased p-0 md:p-4">
+
+    <div class="lang-switcher no-print">
+        <div id="btn-mr" class="lang-btn active" onclick="setLanguage('mr')">म</div>
+        <div id="btn-en" class="lang-btn" onclick="setLanguage('en')">E</div>
+    </div>
+
+    <div class="container mx-auto max-w-4xl poster-container">
+        
+        <!-- Decoration Elements -->
+        <div class="side-decoration"></div>
+        <div class="content-watermark"><i class="fas fa-university"></i></div>
+
+        <!-- Header -->
+        <header class="hero-gradient text-white py-6 px-6 text-center">
+            <!-- Hero Graphics -->
+            <div class="hero-bg-pattern">
+                <svg viewBox="0 0 100 100" preserveAspectRatio="none">
+                    <circle cx="10" cy="10" r="30" fill="white" fill-opacity="0.2"/>
+                    <circle cx="90" cy="80" r="40" fill="white" fill-opacity="0.2"/>
+                    <rect x="40" y="20" width="20" height="20" transform="rotate(45 50 30)" fill="white" fill-opacity="0.2"/>
+                </svg>
+            </div>
+
+            <div class="relative z-10">
+                <div class="inline-block bg-white p-2.5 rounded-2xl mb-3 shadow-xl">
+                    <i class="fas fa-university text-4xl text-blue-800"></i>
+                </div>
+                <h1 class="text-4xl md:text-5xl font-black tracking-tight mb-1">
+                    <span data-lang="mr">बँक ऑफ महाराष्ट्र</span>
+                    <span data-lang="en">Bank of Maharashtra</span>
+                </h1>
+                <p class="text-xl opacity-95 font-bold tracking-wide">
+                    <span data-lang="mr">ग्राहक सेवा केंद्र (CSP Center)</span>
+                    <span data-lang="en">Customer Service Point (CSP Center)</span>
+                </p>
+                
+                <div class="flex flex-wrap justify-center gap-3 mt-4">
+                    <span class="bg-yellow-400 text-blue-900 px-4 py-1.5 rounded-lg font-black text-xs shadow-md uppercase">
+                        <span data-lang="mr">झिरो मास प्रा. लि.</span>
+                        <span data-lang="en">Zero Mass Pvt. Ltd.</span>
+                    </span>
+                    <span class="bg-yellow-400 text-blue-900 px-4 py-1.5 rounded-lg font-black text-xs shadow-md uppercase">
+                        <span data-lang="mr">BLS ई-सर्व्हिसेस</span>
+                        <span data-lang="en">BLS E-Services</span>
+                    </span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Location/Code Bar -->
+        <div class="bg-blue-50 border-b border-slate-200 sticky top-0 z-50 shadow-sm">
+            <div class="container mx-auto px-6 py-3 flex justify-between items-center">
+                <div class="flex items-center gap-2 text-blue-900 font-black text-lg">
+                    <i class="fas fa-map-marker-alt text-red-600"></i>
+                    <span>
+                        <span data-lang="mr">मालगुंड शाखा</span>
+                        <span data-lang="en">Malgund Branch</span>
+                    </span>
+                </div>
+                <div class="bg-white px-3 py-1 rounded-md border border-blue-200">
+                    <span class="text-slate-500 text-[11px] font-black uppercase tracking-widest">
+                        <span data-lang="mr">CSP कोड:</span>
+                        <span data-lang="en">CSP Code:</span>
+                    </span>
+                    <span class="text-blue-900 font-black ml-1 text-sm">12410134</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <main class="px-6 py-5 relative">
+            
+            <div class="special-tag">
+                <div class="bg-yellow-200 p-2 rounded-full">
+                    <i class="fas fa-calendar-check text-amber-700 text-base"></i>
+                </div>
+                <span>
+                    <span data-lang="mr">आता रविवारी आणि सुट्टीच्या दिवशीही आमच्या सेवा सुरू राहतील.</span>
+                    <span data-lang="en">Now our services remain open even on Sundays and Holidays.</span>
+                </span>
+            </div>
+
+            <h2 class="font-black text-slate-800 mb-5 section-title">
+                <span data-lang="mr">आमच्या बँकिंग सेवा</span>
+                <span data-lang="en">Our Banking Services</span>
+            </h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 mb-2"> 
+                <div class="service-card">
+                    <div class="icon-box"><i class="fas fa-user-plus"></i></div>
+                    <div>
+                        <h3 class="font-black text-base text-blue-900 leading-tight">
+                            <span data-lang="mr">नवीन खाते उघडणे</span>
+                            <span data-lang="en">New Account Opening</span>
+                        </h3>
+                        <p class="text-[12px] text-slate-500 font-bold tracking-tight">
+                            <span data-lang="mr">झिरो बॅलन्स बचत खाते सुविधा</span>
+                            <span data-lang="en">Zero Balance Savings Account Facility</span>
+                        </p>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="icon-box"><i class="fas fa-money-check-alt"></i></div>
+                    <div>
+                        <h3 class="font-black text-base text-blue-900 leading-tight">
+                            <span data-lang="mr">कॅश व्यवहार व बॅलन्स</span>
+                            <span data-lang="en">Cash Transactions & Balance</span>
+                        </h3>
+                        <p class="text-[12px] text-slate-500 font-bold tracking-tight">
+                            <span data-lang="mr">पैसे जमा, काढणे आणि शिल्लक तपासणी</span>
+                            <span data-lang="en">Deposit, Withdrawal & Balance Inquiry</span>
+                        </p>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="icon-box"><i class="fas fa-fingerprint"></i></div>
+                    <div>
+                        <h3 class="font-black text-base text-blue-900 leading-tight">
+                            <span data-lang="mr">आधार बँकिंग (AEPS)</span>
+                            <span data-lang="en">Aadhaar Banking (AEPS)</span>
+                        </h3>
+                        <p class="text-[12px] text-slate-500 font-bold tracking-tight">
+                            <span data-lang="mr">बँकेचे पैसे आधारने काढा</span>
+                            <span data-lang="en">Withdraw money from any bank using Aadhaar</span>
+                        </p>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="icon-box"><i class="fas fa-paper-plane"></i></div>
+                    <div>
+                        <h3 class="font-black text-base text-blue-900 leading-tight">
+                            <span data-lang="mr">मनी ट्रान्सफर</span>
+                            <span data-lang="en">Money Transfer</span>
+                        </h3>
+                        <p class="text-[12px] text-slate-500 font-bold tracking-tight">
+                            <span data-lang="mr">त्वरित खात्यात पैसे पाठवा (IMPS)</span>
+                            <span data-lang="en">Send money to accounts instantly (IMPS)</span>
+                        </p>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="icon-box"><i class="fas fa-receipt"></i></div>
+                    <div>
+                        <h3 class="font-black text-base text-blue-900 leading-tight">
+                            <span data-lang="mr">मिनी स्टेटमेंट</span>
+                            <span data-lang="en">Mini Statement</span>
+                        </h3>
+                        <p class="text-[12px] text-slate-500 font-bold tracking-tight">
+                            <span data-lang="mr">शेवटच्या १० व्यवहारांची पावती</span>
+                            <span data-lang="en">Receipt of last 10 transactions</span>
+                        </p>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="icon-box"><i class="fas fa-hands-helping"></i></div>
+                    <div>
+                        <h3 class="font-black text-base text-blue-900 leading-tight">
+                            <span data-lang="mr">शासकीय योजना</span>
+                            <span data-lang="en">Government Schemes</span>
+                        </h3>
+                        <p class="text-[12px] text-slate-500 font-bold tracking-tight">
+                            <span data-lang="mr">PMJJBY, PMSBY आणि अटल पेन्शन</span>
+                            <span data-lang="en">PMJJBY, PMSBY & Atal Pension Yojana</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Warning Section -->
+            <div class="bg-red-600 text-white p-4 rounded-xl flex items-center gap-4 my-2 shadow-md shadow-red-50 relative z-10">
+                <i class="fas fa-id-card text-2xl"></i>
+                <p class="text-[13px] md:text-sm font-black leading-tight">
+                    <span data-lang="mr">महत्वाची सूचना: सर्व बँक व्यवहारांसाठी आधार कार्ड सोबत ठेवणे अनिवार्य आहे.</span>
+                    <span data-lang="en">Important: Aadhaar Card is mandatory for all banking transactions.</span>
+                </p>
+            </div>
+
+            <!-- Contact Section -->
+            <div class="bg-slate-50 border border-slate-200 rounded-xl overflow-hidden mb-2 relative z-10">
+                <div class="bg-white px-5 py-3 border-b border-slate-200">
+                    <h2 class="font-black text-slate-800 text-base flex items-center gap-2">
+                        <i class="fas fa-id-badge text-blue-600"></i> 
+                        <span data-lang="mr">संपर्क केंद्र</span>
+                        <span data-lang="en">Contact Center</span>
+                    </h2>
+                </div>
+                <div class="p-4 grid grid-cols-2 gap-3">
+                    <div class="contact-pill">
+                        <i class="fas fa-user-tie text-blue-600 text-base"></i>
+                        <div>
+                            <p class="text-[10px] text-slate-400 font-black uppercase tracking-widest">
+                                <span data-lang="mr">प्रतिनिधी</span>
+                                <span data-lang="en">Representative</span>
+                            </p>
+                            <p class="text-[13px] font-black text-slate-800 leading-none">
+                                <span data-lang="mr">मयुरी राकेश मयेकर</span>
+                                <span data-lang="en">Mayuri Rakesh Mayekar</span>
+                            </p>
+                        </div>
+                    </div>
+                    <div class="contact-pill">
+                        <i class="fas fa-user-tag text-blue-600 text-base"></i>
+                        <div>
+                            <p class="text-[10px] text-slate-400 font-black uppercase tracking-widest">
+                                <span data-lang="mr">हुद्दा</span>
+                                <span data-lang="en">Designation</span>
+                            </p>
+                            <p class="text-[13px] font-black text-slate-800 leading-none">
+                                <span data-lang="mr">शाखा समन्वयक</span>
+                                <span data-lang="en">Branch Coordinator</span>
+                            </p>
+                        </div>
+                    </div>
+                    <div class="contact-pill">
+                        <i class="fas fa-phone-alt text-green-600 text-base"></i>
+                        <div>
+                            <p class="text-[10px] text-slate-400 font-black uppercase tracking-widest">
+                                <span data-lang="mr">मोबाईल</span>
+                                <span data-lang="en">Mobile</span>
+                            </p>
+                            <p class="text-[14px] font-black text-slate-900 leading-none">9359197884</p>
+                        </div>
+                    </div>
+                    <div class="contact-pill">
+                        <i class="fas fa-clock text-orange-500 text-base"></i>
+                        <div>
+                            <p class="text-[10px] text-slate-400 font-black uppercase tracking-widest">
+                                <span data-lang="mr">वेळ</span>
+                                <span data-lang="en">Timing</span>
+                            </p>
+                            <p class="text-[13px] font-black text-slate-800 leading-none">
+                                <span data-lang="mr">सकाळी १० ते संध्या. ६</span>
+                                <span data-lang="en">10 AM to 6 PM</span>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="text-center py-4 px-6 bg-slate-900 text-white relative">
+            <div class="absolute top-0 left-0 w-full h-1 bg-yellow-400"></div>
+            <p class="text-2xl font-black text-yellow-400 mb-1">
+                <span data-lang="mr">आजच भेट द्या!</span>
+                <span data-lang="en">Visit Today!</span>
+            </p>
+            <p class="text-[11px] text-slate-400 mb-3 font-bold">
+                <span data-lang="mr">तुमच्या प्रगतीसाठी, तुमच्या हक्काची बँक.</span>
+                <span data-lang="en">For your progress, the bank of your right.</span>
+            </p>
+            
+            <div class="text-[9px] uppercase tracking-[0.4em] font-black text-slate-500 flex flex-wrap justify-center gap-3">
+                <span>
+                    <span data-lang="mr">बँक ऑफ महाराष्ट्र</span>
+                    <span data-lang="en">Bank of Maharashtra</span>
+                </span>
+                <span>|</span>
+                <span>
+                    <span data-lang="mr">BLS ई-सर्व्हिसेस</span>
+                    <span data-lang="en">BLS E-Services</span>
+                </span>
+                <span>|</span>
+                <span>
+                    <span data-lang="mr">झिरो मास</span>
+                    <span data-lang="en">Zero Mass</span>
+                </span>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        function setLanguage(lang) {
+            document.getElementById('btn-mr').classList.toggle('active', lang === 'mr');
+            document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+
+            const marathiEls = document.querySelectorAll('[data-lang="mr"]');
+            const englishEls = document.querySelectorAll('[data-lang="en"]');
+
+            if (lang === 'mr') {
+                marathiEls.forEach(el => el.style.display = 'inline');
+                englishEls.forEach(el => el.style.display = 'none');
+                document.documentElement.lang = "mr";
+            } else {
+                marathiEls.forEach(el => el.style.display = 'none');
+                englishEls.forEach(el => el.style.display = 'inline');
+                document.documentElement.lang = "en";
+            }
+        }
+    </script>
+
+</body>
+</html>
